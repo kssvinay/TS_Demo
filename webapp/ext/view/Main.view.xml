@@ -1,0 +1,48 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    controllerName="ztypescriptdemo.ext.view.Main"
+>
+    <macros:Page
+        id="Page"
+        title="TypeScript Demo"
+    >
+        <Toolbar id="_IDGenToolbar">
+            <SearchField
+                id="SF_L_People"
+                width="200px"
+                search=".onSearch"
+            />
+
+            <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+
+            <Button id="_IDGenButton"
+                text="Refresh"
+                icon="sap-icon://refresh"
+                press=".onRefresh"
+            />
+        </Toolbar>
+        <List
+            id="L_People"
+            items="{ path: '/People' }"
+            itemPress=".onItemPress"
+        >
+            <StandardListItem
+                id="SLI_PersonDetails"
+                title="{
+                    parts: ['FirstName','MiddleName','LastName'],
+                    formatter: '.Formatter.fullName'
+                }"
+                description="{UserName}"
+                icon="{
+                    path: 'Gender',
+                    formatter: '.Formatter.genderIcon',
+                    targetType: 'any'
+                }"
+            />
+        </List>
+    </macros:Page>
+</mvc:View>
